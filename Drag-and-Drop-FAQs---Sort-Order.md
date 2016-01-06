@@ -3,14 +3,14 @@ To add the ability to Drag and Drop the FAQs, you need to install the [Simple Pa
 Once activated, add this code to the `functions.php`
 
     /**
-     * Customize Coaches Order
+     * Customize FAQ Order
      * 
-     * @author Bill Erickson
-     * @link http://www.billerickson.net/customize-the-wordpress-query/
+     * @author Jared Williams
+     * @link https://github.com/Jared-Williams/mediacrazed-faq-manager
      * @param object $query data
      *
      */
-    function be_coaches_query( $query ) {
+    function mc_faq_manager_order_query( $query ) {
     	
 	    if( $query->is_main_query() && !is_admin() && is_post_type_archive( 'mc_faq_post_type' ) ) {
 		    $query->set( 'orderby', 'menu_order' );
@@ -20,4 +20,4 @@ Once activated, add this code to the `functions.php`
 
     }
 
-    add_action( 'pre_get_posts', 'be_coaches_query' );
+    add_action( 'pre_get_posts', 'mc_faq_manager_order_query' );
